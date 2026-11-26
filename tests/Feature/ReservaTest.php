@@ -43,7 +43,6 @@ class ReservaTest extends TestCase
 
         $respuesta->assertCreated();
 
-        // 3 * 50 + 2 * 30 = 210
         $this->assertDatabaseCount('reservas', 1);
         $this->assertDatabaseHas('reservas', ['cliente_id' => $this->cliente->id, 'total' => 210]);
         $this->assertDatabaseCount('item_reservas', 2);

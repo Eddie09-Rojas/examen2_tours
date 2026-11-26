@@ -18,13 +18,11 @@ class Reserva extends Model
         ];
     }
 
-    // Reserva 0..* — 1 Cliente (bidireccional)
     public function cliente(): BelongsTo
     {
         return $this->belongsTo(Cliente::class);
     }
 
-    // Reserva 0..* -> 1..* Salida, con clase asociación ItemReserva
     public function salidas(): BelongsToMany
     {
         return $this->belongsToMany(Salida::class, 'item_reservas')

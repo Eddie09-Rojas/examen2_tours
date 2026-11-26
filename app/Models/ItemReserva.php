@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
-// Clase asociación entre Reserva y Salida.
 class ItemReserva extends Pivot
 {
     protected $table = 'item_reservas';

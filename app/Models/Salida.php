@@ -17,17 +17,13 @@ class Salida extends Model
         ];
     }
 
-    // Parte de la composición con Tour (1)
     public function tour(): BelongsTo
     {
         return $this->belongsTo(Tour::class);
     }
 
-    // Salida 0..* -> 0..1 Guia (navegable solo hacia Guia)
     public function guia(): BelongsTo
     {
         return $this->belongsTo(Guia::class);
     }
-
-    // Sin relación hacia Reserva: la navegabilidad es solo Reserva -> Salida.
 }

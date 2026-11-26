@@ -8,7 +8,6 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Clase asociación entre Reserva y Salida.
         Schema::create('item_reservas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('reserva_id')->constrained('reservas')->cascadeOnDelete();
@@ -17,7 +16,6 @@ return new class extends Migration
             $table->decimal('precio_unitario', 10, 2);
             $table->timestamps();
 
-            // Una instancia de la clase asociación por cada par (reserva, salida).
             $table->unique(['reserva_id', 'salida_id']);
         });
     }

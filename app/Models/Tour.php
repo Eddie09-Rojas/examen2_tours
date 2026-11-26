@@ -17,7 +17,6 @@ class Tour extends Model
         ];
     }
 
-    // Composición: Tour 1 ◆— 0..* Salida (bidireccional)
     public function salidas(): HasMany
     {
         return $this->hasMany(Salida::class);
